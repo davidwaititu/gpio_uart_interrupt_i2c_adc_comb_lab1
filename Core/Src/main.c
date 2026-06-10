@@ -95,6 +95,8 @@ bool print_poti_values_flag = false;
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
+
+
 /* USER CODE BEGIN 0 */
 
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
@@ -156,6 +158,8 @@ int main(void)
 
   /* USER CODE BEGIN 1 */
 
+  /* USER GENERATED CODE 5 */
+
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
@@ -184,13 +188,13 @@ int main(void)
 /* USER CODE BEGIN 2 */
   printf("UART Initialization Complete!\r\n");
   printf("Starting the main loop...\r\n");
-  /* USER CODE END 2 */
+
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    /* USER CODE END WHILE */
+    
     uint32_t now = HAL_GetTick();
  
     // Brink LED1 4 times if the left button was pressed
@@ -217,20 +221,12 @@ int main(void)
       print_poti_values_flag = false; // Reset the flag after printing
     }
 }
-   
-    
+/* USER CODE END WHILE */
+  /* USER CODE END 2 */
 
-    
 
-    
-
-    
-
-  
-    /* USER CODE BEGIN 3 */
-  
-  /* USER CODE END 3 */
 }
+
 
 /**
   * @brief System Clock Configuration
@@ -505,11 +501,10 @@ void delay(int delay_time)
  }
  }
 
-
-
-
 /* USER CODE END 4 */
-/* user code */
+
+
+/* USER CODE BEGIN 5 */
 void blink_led1(void) {
   // Static variables remember their values across function calls
   static uint32_t last_led1_tick = 0;
@@ -536,12 +531,9 @@ void blink_led1(void) {
 /* USER CODE END 5 */
 
 
-/* USER CODE BEGIN 5 */
-  // left button interrupt callback function
-  // blink led2 4 times on right button press
 
 
-
+/* USER CODE BEGIN 6 */
 int _write(int file, char *ptr, int len)
 {
   // void(file); // To avoid unused parameter warning
@@ -550,9 +542,12 @@ int _write(int file, char *ptr, int len)
   
 }
 
-/* USER CODE END 4 */
+/* USER CODE END 6 */
 
+
+/* USER CODE BEGIN 7 */
 void read_temperature() {
+/* USER GENERATED CODE 9 */
   // step 1 configure to to one shot mode
   // step 2 trigger measurement
   // step 3 read temperature value
@@ -575,7 +570,12 @@ void read_temperature() {
 
 }
 
+/* USER CODE END 7 */
+
+
+/* USER CODE BEGIN 8 */
 STTS22H_Status stts22h_configure(STTS22H_Mode mode) {
+
  
   //  Read current "CTRL" register:
   uint8_t reg_ctrl = 0;
@@ -651,8 +651,11 @@ STTS22H_Status stts22h_configure(STTS22H_Mode mode) {
 
   return STTS22H_OK;
 }
+/* USER CODE END 8 */
 
+/* USER CODE BEGIN 9 */
 STTS22H_Status stts22h_trigger_oneshot(void) {
+/* USER GENERATED CODE 11 */
   //  Read current "CTRL" register:
   uint8_t reg_ctrl = 0;
   if(HAL_I2C_Mem_Read(&hi2c1, STTS22H_I2C_ADDR_7B << 1, STTS22H_REG_CTRL, I2C_MEMADD_SIZE_8BIT, &reg_ctrl, 1, HAL_MAX_DELAY) != HAL_OK) {
@@ -677,8 +680,11 @@ STTS22H_Status stts22h_trigger_oneshot(void) {
 
   return STTS22H_OK;
 }
+/* USER CODE END 9 */
 
+/* USER CODE BEGIN 10 */
 STTS22H_Status stts22h_read_temp(int16_t *temp_centidegree) { // we cannot return temp hence use a pointer to store the retrieved temperature value in the variable provided by the caller.
+
 // Read "TEMP_H_OUT and TEMP_L_OUT" register:
   uint8_t temp_out[2] = {0};
 
@@ -700,10 +706,9 @@ STTS22H_Status stts22h_read_temp(int16_t *temp_centidegree) { // we cannot retur
 
   return STTS22H_OK;
 }
+/* USER CODE END 10 */
 
-/* USER CODE END 4  */
-
-/* USER CODE BEGIN 10 */
+/* USER CODE BEGIN 11 */
 void print_POTI_voltage_values(){
   // Start ADC conversion
   HAL_ADC_Start(&hadc1);
@@ -727,16 +732,7 @@ void print_POTI_voltage_values(){
 
 }
 
-/* USER CODE END 10 */
-
-/*  user code */
-
-
-
-
-/* USER CODE END 4 */
-
-/*  user code */
+/* USER CODE END 11 */
 
 /**
   * @brief  This function is executed in case of error occurrence.
